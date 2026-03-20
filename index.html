@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback Form</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Feedback Form</h1>
+        <p class="subtitle">We'd love to hear from you. Please share your feedback below.</p>
+
+        <div class="success-message" id="successMessage">
+            ✓ Thank you! Your feedback has been submitted successfully.
+        </div>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Submitting feedback...</p>
+        </div>
+
+        <!-- Thank You Page -->
+        <div class="thank-you-modal" id="thankYouModal">
+            <div class="thank-you-container">
+                <div class="smile-symbol">😊</div>
+                <h2>Thank You!</h2>
+                <p>Thank you for submitting your feedback.</p>
+                <p>We appreciate your time and valuable input.</p>
+                <button class="thank-you-btn" onclick="location.reload()">Submit Another Feedback</button>
+            </div>
+        </div>
+
+        <form id="feedbackForm">
+            <!-- Name -->
+            <div class="form-group">
+                <label for="name">Full Name <span class="required">*</span></label>
+                <input type="text" id="name" name="name" required>
+                <div class="error-message" id="nameError">Please enter your name</div>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+                <label for="email">Email Address <span class="required">*</span></label>
+                <input type="email" id="email" name="email" required>
+                <div class="error-message" id="emailError">Please enter a valid email</div>
+            </div>
+
+            <!-- Phone (Optional) -->
+            <div class="form-group">
+                <label for="phone">Phone Number (Optional)</label>
+                <input type="tel" id="phone" name="phone">
+            </div>
+
+            <!-- Subject -->
+            <div class="form-group">
+                <label for="subject">Subject <span class="required">*</span></label>
+                <select id="subject" name="subject" required>
+                    <option value="">-- Select a subject --</option>
+                    <option value="product">Product Feedback</option>
+                    <option value="service">Service Quality</option>
+                    <option value="bug">Bug Report</option>
+                    <option value="feature">Feature Request</option>
+                    <option value="other">Other</option>
+                </select>
+                <div class="error-message" id="subjectError">Please select a subject</div>
+            </div>
+
+            <!-- Star Rating -->
+            <div class="form-group">
+                <label>How would you rate your experience? <span class="required">*</span></label>
+                <div class="star-rating" id="starRating">
+                    <span class="star" data-value="1" title="Poor">★</span>
+                    <span class="star" data-value="2" title="Fair">★</span>
+                    <span class="star" data-value="3" title="Good">★</span>
+                    <span class="star" data-value="4" title="Very Good">★</span>
+                    <span class="star" data-value="5" title="Excellent">★</span>
+                </div>
+                <input type="hidden" id="rating" name="rating" value="">
+                <div class="rating-label" id="ratingLabel">Click to rate</div>
+                <div class="error-message" id="ratingError">Please select a rating</div>
+            </div>
+
+            <!-- Message -->
+            <div class="form-group">
+                <label for="message">Your Feedback <span class="required">*</span></label>
+                <textarea id="message" name="message" required></textarea>
+                <div class="error-message" id="messageError">Please enter your feedback</div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit">Submit Feedback</button>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
